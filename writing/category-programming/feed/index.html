@@ -1,5 +1,42 @@
 <?xml version='1.0' encoding='utf-8'?>
-<feed xml:lang="en" xmlns="http://www.w3.org/2005/Atom"><title>Matthias Kestenholz: Posts about Programming</title><link href="https://406.ch/writing/category-programming/atom.xml" rel="self" /><link href="https://406.ch/writing/category-programming/" rel="alternate" /><id>https://406.ch/writing/category-programming/</id><updated>2026-12-02T12:00:00Z</updated><author><name>Matthias Kestenholz</name></author><entry><title>Managing feincms3 websites through the API/CLI</title><link href="https://406.ch/writing/managing-feincms3-websites-through-the-api-cli/" rel="alternate" /><id>https://406.ch/writing/managing-feincms3-websites-through-the-api-cli/</id><published>2026-12-02T12:00:00Z</published><updated>2026-12-02T12:00:00Z</updated><summary type="html">&lt;h1 id="managing-feincms3-websites-through-the-apicli"&gt;&lt;a class="toclink" href="#managing-feincms3-websites-through-the-apicli"&gt;Managing feincms3 websites through the API/CLI&lt;/a&gt;&lt;/h1&gt;
+<feed xml:lang="en" xmlns="http://www.w3.org/2005/Atom"><title>Matthias Kestenholz: Posts about Programming</title><link href="https://406.ch/writing/category-programming/atom.xml" rel="self" /><link href="https://406.ch/writing/category-programming/" rel="alternate" /><id>https://406.ch/writing/category-programming/</id><updated>2026-12-16T12:00:00Z</updated><author><name>Matthias Kestenholz</name></author><entry><title>Weeknotes (2026 week 51)</title><link href="https://406.ch/writing/weeknotes-2026-week-51/" rel="alternate" /><id>https://406.ch/writing/weeknotes-2026-week-51/</id><published>2026-12-16T12:00:00Z</published><updated>2026-12-16T12:00:00Z</updated><summary type="html">&lt;h1 id="weeknotes-2026-week-51"&gt;&lt;a class="toclink" href="#weeknotes-2026-week-51"&gt;Weeknotes (2026 week 51)&lt;/a&gt;&lt;/h1&gt;
+&lt;h2 id="the-feincms3-api-story-continues"&gt;&lt;a class="toclink" href="#the-feincms3-api-story-continues"&gt;The feincms3 API story continues&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/feincms3-api/"&gt;feincms3-api&lt;/a&gt; and &lt;a href="https://pypi.org/project/feincms3-api-cli/"&gt;feincms3-api-cli&lt;/a&gt; have both received updates in the last four weeks, the CLI much less than the API itself.&lt;/p&gt;
+&lt;p&gt;The server side was changed to disambiguate resources (models) from the API’s own functionality; for example a token resource and the login tokens themselves were in the same namespace. Now, resources are clearly separate, and they also use the &lt;code&gt;app_label.model_name&lt;/code&gt; identification which Django likes to use. The broken way of automatically pluralizing model names is gone. Tree-shaped nodes are supported better, not just pages but general tree nodes using django-tree-queries.&lt;/p&gt;
+&lt;p&gt;The CLI was last released one day &lt;a href="https://406.ch/writing/weeknotes-2026-week-47/"&gt;after the last post&lt;/a&gt;. The changes were that &lt;code&gt;f3api&lt;/code&gt; can now manage the tokens itself, and it especially followed the server side disambiguation of resources and nouns used by the API or CLI itself.&lt;/p&gt;
+&lt;p&gt;Four weeks ago I announced the API as experimental, but in the intervening time I have gained more confidence that the design is sound.&lt;/p&gt;
+&lt;h2 id="a-new-and-refreshed-style-for-the-django-administration-interface"&gt;&lt;a class="toclink" href="#a-new-and-refreshed-style-for-the-django-administration-interface"&gt;A new and refreshed style for the Django administration interface&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;img src="/assets/20261216-fhadmin.png" alt="Django admin index styled by django-fhadmin, with apps grouped into sections" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/feinheit/django-fhadmin"&gt;django-fhadmin&lt;/a&gt; ships a customized Django administration look and a better configuration language for putting the apps and models into groups.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/django-admin-ordering/"&gt;django-admin-ordering&lt;/a&gt; and several other apps have received updates to follow Django’s stock styles better, which also helps when those styles are overridden by django-fhadmin.
+django-fhadmin brings back the more compact changeform view (which is slightly less accessible, but so much better for dense admin pages), and also ships a quick panel that can be opened by clicking on the header and which allows directly jumping to a different app, not unlike the navigation sidebar Django admin has, but nicer looking and supporting the grouping of apps visible in the screenshot above. This doesn’t look like much in the screenshot, but when you have a dozen apps with several models each the better organization added by this really starts paying off.&lt;/p&gt;
+&lt;h2 id="django-tree-queries-now-supports-more-tree-validation"&gt;&lt;a class="toclink" href="#django-tree-queries-now-supports-more-tree-validation"&gt;django-tree-queries now supports more tree validation&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/django-tree-queries/"&gt;django-tree-queries&lt;/a&gt; has gained support for running validators on the tree. From the start it has validated that the tree does not contain cycles (which would make it a graph), or said differently, a node cannot be the parent of any of its ancestors. Now, it also supports tree rules, for example to warn when a page appears in an unexpected place in the page tree.&lt;/p&gt;
+&lt;h2 id="speckenv-and-outage-tolerant-caches"&gt;&lt;a class="toclink" href="#speckenv-and-outage-tolerant-caches"&gt;speckenv and outage tolerant caches&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/speckenv/"&gt;speckenv 8.1&lt;/a&gt; switches the generated &lt;code&gt;STORAGES&lt;/code&gt; configuration from django-s3-storage to django-storages. The reason for this is that the latter allows more easily configuring &lt;code&gt;request_checksum_calculation="when_required"&lt;/code&gt; when using an S3-compatible storage service which doesn’t use exactly the same features. It also ships a new Redis cache backend which treats an unreachable cache as an empty cache instead of causing internal server errors for reads. Writes still raise errors because silently ignoring a &lt;code&gt;.delete()&lt;/code&gt; or &lt;code&gt;.incr()&lt;/code&gt; could potentially be superbad.&lt;/p&gt;
+&lt;h2 id="django-content-editor"&gt;&lt;a class="toclink" href="#django-content-editor"&gt;django-content-editor&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/django-content-editor/"&gt;django-content-editor 11&lt;/a&gt; has received a visual upgrade which makes it easier to view containers. The frontend code has also been optimized a lot – pages with many plugins now render much faster in the admin interface.&lt;/p&gt;
+&lt;h2 id="django-json-schema-editor"&gt;&lt;a class="toclink" href="#django-json-schema-editor"&gt;django-json-schema-editor&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The &lt;a href="https://pypi.org/project/django-json-schema-editor/"&gt;django-json-schema-editor&lt;/a&gt; now also supports the &lt;a href="https://germanbisurgi.github.io/jedison-docs/"&gt;Jedison&lt;/a&gt; JSON editor which is written and maintained by the same people as the old json-editor package. Jedison loads faster and looks slightly nicer and doesn’t have some of the bugs which aren’t fixed anymore in the json-editor. Since recent versions Jedison supports object tables, which was the feature I had been waiting on before switching.&lt;/p&gt;
+&lt;h2 id="django-curtains"&gt;&lt;a class="toclink" href="#django-curtains"&gt;django-curtains&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/django-curtains/"&gt;django-curtains&lt;/a&gt; ships middlewares to hide websites in development from prying eyes. It has supported &lt;code&gt;only_staff&lt;/code&gt;, &lt;code&gt;basic_auth&lt;/code&gt; and &lt;code&gt;ip_networks&lt;/code&gt; for a long time. Some enterprise deployments of web browsers disallow using basic authorization (probably for fear of users typing their passwords into the wrong window?) and so django-curtains now also ships the &lt;code&gt;speakeasy&lt;/code&gt; curtain which uses an HTML page and a single password input for getting temporary access to the previewing functionality.&lt;/p&gt;
+&lt;h2 id="django-tripwire"&gt;&lt;a class="toclink" href="#django-tripwire"&gt;django-tripwire&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The new &lt;a href="https://pypi.org/project/django-tripwire/"&gt;django-tripwire&lt;/a&gt; app detects vulnerability scanners and temporarily bans their IP after a few strikes. Strikes are given when a client sends URLs no reasonable Django installation answers on, such as &lt;code&gt;/.env&lt;/code&gt;, &lt;code&gt;/.git/config&lt;/code&gt;, &lt;code&gt;/wp-admin/&lt;/code&gt;. It also counts NUL bytes in request paths, I’ve never seen a single legitimate use of such bytes.&lt;/p&gt;
+&lt;h2 id="feincms3-and-automatic-redirects"&gt;&lt;a class="toclink" href="#feincms3-and-automatic-redirects"&gt;feincms3 and automatic redirects&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://pypi.org/project/feincms3/"&gt;feincms3&lt;/a&gt; has started shipping &lt;code&gt;feincms3.redirects&lt;/code&gt; in 7.3, which supports automatically tracking the URL of Django models and redirecting to the new location if it changes. This app replaces django-historylinks or django-simple-history in our websites. The following releases have all added functionality from real world websites and webapps into feincms3 so that it can be reused, developed and tested in a single place.&lt;/p&gt;
+&lt;h2 id="other-releases"&gt;&lt;a class="toclink" href="#other-releases"&gt;Other releases&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-mptt/"&gt;django-mptt 0.22&lt;/a&gt; fixes a few bugs in the previous release. Upgrade if you’re still using django-mptt.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/html-sanitizer/"&gt;html-sanitizer 2.8&lt;/a&gt; fixes a denial of service vulnerability where the sanitizer could be tricked into running with quadratic time.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-prune-uploads/"&gt;django-prune-uploads 0.4&lt;/a&gt; has gained support for &lt;code&gt;django-storages&lt;/code&gt;, not just &lt;code&gt;django-s3-storage&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-prose-editor/"&gt;django-prose-editor 0.32&lt;/a&gt; is a continuation of the work, without large new features.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-authlib/"&gt;django-authlib 0.24a2&lt;/a&gt; ships a reusable &lt;code&gt;OIDCClient&lt;/code&gt; which supports PKCE and nonces; the existing Microsoft and Google clients build on that.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-imagefield/"&gt;django-imagefield 0.28&lt;/a&gt; adds AVIF support, &lt;code&gt;process_imagefields&lt;/code&gt; on newer Python versions, immediately adds a preview when selecting a new file to upload, and adds better handling of color profiles.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-js-asset/"&gt;django-js-asset 6.0a2&lt;/a&gt; removes all the compatibility code for the old django-js-asset, and only ships what Django itself doesn’t support and what’s needed for importmap and CSP support.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/django-cabinet/"&gt;django-cabinet 0.26&lt;/a&gt; adds support for favorite folders (saved client-side).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pypi.org/project/feincms/"&gt;feincms 26.12.1&lt;/a&gt; fixes bugs reported by LLM security scanners.&lt;/li&gt;
+&lt;/ul&gt;
+</summary></entry><entry><title>Managing feincms3 websites through the API/CLI</title><link href="https://406.ch/writing/managing-feincms3-websites-through-the-api-cli/" rel="alternate" /><id>https://406.ch/writing/managing-feincms3-websites-through-the-api-cli/</id><published>2026-12-02T12:00:00Z</published><updated>2026-12-02T12:00:00Z</updated><summary type="html">&lt;h1 id="managing-feincms3-websites-through-the-apicli"&gt;&lt;a class="toclink" href="#managing-feincms3-websites-through-the-apicli"&gt;Managing feincms3 websites through the API/CLI&lt;/a&gt;&lt;/h1&gt;
 &lt;p&gt;Do you know how it is when you have to do something small and annoying, and instead you spend hours or days building a whole thing to &lt;a href="https://xkcd.com/1205/"&gt;automate the thing&lt;/a&gt;? This happens to me more and more often these days.&lt;/p&gt;
 &lt;p&gt;The great development in our beautiful new world is that now code is no longer always the limiting factor. I had been thinking for years about what an API for feincms3 should look like, but now I could finally just throw a prototype together, iterate on it, and presto – I have something real people can do actual work with.&lt;/p&gt;
 &lt;p&gt;Yes, &lt;a href="https://blog.codinghorror.com/the-best-code-is-no-code-at-all/"&gt;the best code is no code at all&lt;/a&gt;, I still agree. However, as someone who tries to get problems solved, the best code is code which solves the problems I want to solve.&lt;/p&gt;
@@ -641,81 +678,4 @@ The main reason for this, apart from time and energy, was that I wasn’t really
 &lt;li&gt;&lt;a href="https://pypi.org/project/feincms3-data/"&gt;feincms3-data 0.10&lt;/a&gt;: This is quite a big one. I discovered issues with the way &lt;code&gt;save_as_new&lt;/code&gt; (to copy data) and &lt;code&gt;delete_missing&lt;/code&gt; interacted. First the code was cleaned up to delete less data, and then to delete enough data. I’m now somewhat confident that the code does what it should again.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://pypi.org/project/django-prose-editor/"&gt;django-prose-editor 0.22.3&lt;/a&gt;: Started returning an empty string for an empty document instead of &lt;code&gt;&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;&lt;/code&gt; also when using the frontend integration; previously, this transformation was only implemented when using at least the form if not the model field. Also, &lt;code&gt;&amp;lt;ol&amp;gt;&lt;/code&gt; tags now have a &lt;code&gt;data-type&lt;/code&gt; attribute since Chrome cannot case-sensitively match e.g. &lt;code&gt;type="a"&lt;/code&gt; vs &lt;code&gt;type="A"&lt;/code&gt; for lowercase or uppercase letters. I previously only tested the code in Firefox and there it worked nicely.&lt;/li&gt;
 &lt;/ul&gt;
-</summary></entry><entry><title>Thoughts about Django-based content management systems</title><link href="https://406.ch/writing/thoughts-about-django-based-content-management-systems/" rel="alternate" /><id>https://406.ch/writing/thoughts-about-django-based-content-management-systems/</id><published>2025-11-05T12:00:00Z</published><updated>2025-11-05T12:00:00Z</updated><summary type="html">&lt;h1 id="thoughts-about-django-based-content-management-systems"&gt;&lt;a class="toclink" href="#thoughts-about-django-based-content-management-systems"&gt;Thoughts about Django-based content management systems&lt;/a&gt;&lt;/h1&gt;
-&lt;p&gt;I have almost exclusively used Django for implementing content management
-systems (and other backends) since 2008.&lt;/p&gt;
-&lt;p&gt;In this time, content management systems have come and gone. The big three
-systems many years back were &lt;a href="https://www.django-cms.org/"&gt;django CMS&lt;/a&gt;,
-&lt;a href="https://github.com/stephenmcd/mezzanine"&gt;Mezzanine&lt;/a&gt; and
-&lt;a href="https://feinheit.ch"&gt;our&lt;/a&gt; own
-&lt;a href="https://406.ch/writing/the-future-of-feincms/"&gt;FeinCMS&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;During all this time I have always kept an eye open for other CMS than our own
-but have steadily continued working in my small corner of the Django space. I
-think it’s time to write down why I have been doing this all this time, for
-myself and possibly also for other interested parties.&lt;/p&gt;
-&lt;h2 id="why-not-use-wagtail-django-cms-or-any-of-those-alternatives"&gt;&lt;a class="toclink" href="#why-not-use-wagtail-django-cms-or-any-of-those-alternatives"&gt;Why not use Wagtail, django CMS or any of those alternatives?&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;Let’s start with the big one. Why not use Wagtail?&lt;/p&gt;
-&lt;p&gt;The Django administration interface is actually great. Even though some people
-say that it should be treated as a tool for developers only, recent
-improvements to the accessibility and the general usability suggest otherwise.
-I have written more about my views on this in &lt;a href="https://406.ch/writing/the-django-admin-is-a-cms/"&gt;The Django admin is a
-CMS&lt;/a&gt;. Using and building on
-top of the Django admin is a great way to immediately profit from all current
-and future improvements without having to reimplement anything.&lt;/p&gt;
-&lt;p&gt;I don’t want to have to reimplement Django’s features, I want to add what I
-need on top.&lt;/p&gt;
-&lt;h2 id="faster-updates"&gt;&lt;a class="toclink" href="#faster-updates"&gt;Faster updates&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;Everyone implementing and maintaining other CMS is doing a great job and I
-don’t want to throw any shade. I still feel that it’s important to point out
-that systems can make it hard to adopt new Django versions on release day:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;The update cycle of many large apps using Django lag behind Django. Wagtail
-declares an &lt;a href="https://github.com/wagtail/wagtail/discussions/12574"&gt;upper version boundary for
-Django&lt;/a&gt; which makes it
-hard to adopt Django versions faster than Wagtail releases updates.&lt;/li&gt;
-&lt;li&gt;Some django CMS components such as
-&lt;a href="https://github.com/django-cms/django-filer"&gt;django-filer&lt;/a&gt; have lagged behind
-in the past. Looking at the project’s CI matrix and activity suggests that
-this is not the case anymore. That said, a &lt;a href="https://406.ch/writing/django-cabinet-a-media-library-for-django/"&gt;simpler alternative
-exists&lt;/a&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;These larger systems have many more (very talented) people working on them. I’m
-not saying I’m doing a better job. I’m only pointing out that I’m following a
-different philosophy where I’m &lt;a href="https://406.ch/writing/run-less-code-in-production-or-youll-end-up-paying-the-price-later/"&gt;conservative about running code in
-production&lt;/a&gt;
-and I’d rather &lt;a href="https://406.ch/writing/low-maintenance-software/"&gt;have less features when the price is a lot of maintenance
-later&lt;/a&gt;. I’m always thinking
-about long term maintenance. I really don’t want to maintain some of these
-larger projects, or even parts of them. So I’d rather not adopt them for
-projects which hopefully will be developed and maintained for a long time to
-come. By the way: This experience has been earned the hard way.&lt;/p&gt;
-&lt;h2 id="the-rule-of-least-power"&gt;&lt;a class="toclink" href="#the-rule-of-least-power"&gt;The rule of least power&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;From &lt;a href="https://en.wikipedia.org/wiki/Rule_of_least_power"&gt;Wikipedia&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;In programming, the rule of least power is a design principle that “suggests choosing the least powerful [computer] language suitable for a given purpose”. Stated alternatively, given a choice among computer languages, classes of which range from descriptive (or declarative) to procedural, the less procedural, more descriptive the language one chooses, the more one can do with the data stored in that language.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Django itself already provides lots and lots of power. I’d argue that a very
-powerful platform on top of Django may be too much of a good thing. I’d rather
-keep it simple and stupid.&lt;/p&gt;
-&lt;h2 id="editing-heterogenous-collections-of-content"&gt;&lt;a class="toclink" href="#editing-heterogenous-collections-of-content"&gt;Editing heterogenous collections of content&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;Django admin’s inlines are great, but they are not sufficient for building a
-CMS. You need something to manage different types. django-content-editor does
-that and has done that since 2009.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://torchbox.com/blog/rich-text-fields-and-faster-horses/"&gt;When Wagtail introduced the StreamField in
-2015&lt;/a&gt; it was
-definitely a great update to an already great CMS but it wasn’t a new idea
-generally and not a new thing in Django land. They didn’t say it was and
-&lt;a href="https://406.ch/writing/i-just-learned-about-wagtail-s-streamfield/"&gt;welcomed the fact that they also started using a better way to structure
-content&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Structured content is great. Putting everything into one large rich text area
-isn’t what I want. Django’s ORM and admin interface are great for actually
-modelling the data in a reusable way. And when you need more flexibility than
-what’s offered by Django’s forms, the community offers many projects extending
-the admin. These days, I really like working with the
-&lt;a href="https://406.ch/writing/django-json-schema-editor/"&gt;django-json-schema-editor&lt;/a&gt;
-component; I even reference other model instances in the database and let the
-JSON editor handle the referential integrity transparently for me (so that
-referenced model instances do not silently disappear).&lt;/p&gt;
-&lt;h2 id="more-reading"&gt;&lt;a class="toclink" href="#more-reading"&gt;More reading&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://406.ch/writing/the-future-of-feincms/"&gt;The future of FeinCMS&lt;/a&gt; and the &lt;a href="https://406.ch/writing/category-feincms/"&gt;feincms category&lt;/a&gt; may be interesting. Also, I’d love to talk about these thoughts, either by email or on Mastodon.&lt;/p&gt;
 </summary></entry></feed>
